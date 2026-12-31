@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RozgarHub — روزگار ہب | Find Your Next Opportunity</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--cyan:#eaf5ff;--ink:#172b3d;--muted:#627487;--green:#16a36a}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;color:var(--ink);background:#f7f9fc}
+header{background:#fff;border-bottom:1px solid #e6edf4;position:sticky;top:0;z-index:5}
+.nav{max-width:1120px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:23px;font-weight:850;color:var(--navy);letter-spacing:-.7px}.brand span{color:var(--blue)}.urdu{font-size:13px;color:var(--muted);font-weight:600;margin-left:6px}
+nav{display:flex;gap:22px;align-items:center}nav a{color:#42566a;text-decoration:none;font-size:14px;font-weight:650}
+.btn{border:0;border-radius:10px;padding:11px 17px;background:var(--blue);color:white;font-weight:750;cursor:pointer}.btn.alt{background:#eaf3fb;color:var(--blue)}
+.hero{background:linear-gradient(120deg,#10243a,#164d78);color:white;padding:66px 22px 58px}
+.hero-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:36px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.1;margin:0 0 16px;letter-spacing:-1.5px}.hero p{color:#d5e7f6;font-size:17px;line-height:1.6;max-width:570px}
+.search{display:flex;gap:9px;background:white;padding:9px;border-radius:14px;max-width:680px;margin-top:27px;box-shadow:0 12px 35px #061b2b55}
+.search input,.search select{border:0;outline:0;padding:12px;color:var(--ink);min-width:0;flex:1;font-size:14px}.search select{max-width:155px;border-left:1px solid #e6edf4}
+.hero-card{background:#ffffff12;border:1px solid #ffffff30;border-radius:20px;padding:25px;backdrop-filter:blur(8px)}
+.hero-card strong{font-size:17px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}.stat{background:#ffffff12;border-radius:12px;padding:15px}.stat b{display:block;font-size:24px}.stat small{color:#d5e7f6}
+main{max-width:1120px;margin:38px auto;padding:0 22px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filter{border:1px solid #dce5ed;background:#fff;color:#42566a;padding:8px 13px;border-radius:99px;cursor:pointer;font-weight:650}.filter.active{background:#eaf5ff;border-color:#9bc9ed;color:var(--blue)}
+.jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.job{background:white;border:1px solid #e4ebf2;border-radius:15px;padding:19px;transition:.2s}.job:hover{transform:translateY(-2px);box-shadow:0 9px 24px #1c39500d}
+.jobtop{display:flex;justify-content:space-between;gap:10px}.company{font-size:12px;color:var(--muted);font-weight:750}.job h3{margin:7px 0;font-size:18px}.meta{display:flex;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:13px;margin:12px 0}.tag{background:#eef5fb;color:#37617f;border-radius:6px;padding:5px 8px;font-size:11px;font-weight:750}.salary{font-size:13px;font-weight:750;color:var(--green)}
+.jobfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #edf1f5;padding-top:13px;margin-top:14px}.jobfoot small{color:var(--muted)}
+.empty{display:none;padding:25px;background:white;border:1px dashed #cbd7e2;border-radius:14px;color:var(--muted);text-align:center}
+.cta{margin:42px 0;background:#eaf5ff;border:1px solid #d5eafa;border-radius:18px;padding:27px;display:flex;justify-content:space-between;align-items:center;gap:20px}.cta h2{margin:0 0 7px}.cta p{margin:0;color:var(--muted)}
+footer{background:var(--navy);color:#d8e5ef;padding:27px 22px;margin-top:55px}.foot{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot strong{color:white}
+.modal{display:none;position:fixed;inset:0;background:#06152299;z-index:10;align-items:center;justify-content:center;padding:20px}.modalbox{background:white;border-radius:16px;padding:24px;max-width:440px;width:100%}.modalbox h3{margin-top:0}.modalbox input,.modalbox textarea{width:100%;padding:12px;border:1px solid #dce5ed;border-radius:9px;margin:7px 0 12px;font:inherit}.close{float:right;border:0;background:none;font-size:22px;cursor:pointer}
+@media(max-width:720px){nav a{display:none}.hero-inner{grid-template-columns:1fr}.hero-card{display:none}.search{flex-wrap:wrap}.search input{flex-basis:100%}.search select{max-width:none;flex:1}.jobs{grid-template-columns:1fr}.cta{align-items:flex-start;flex-direction:column}.section-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div><div class="brand">Rozgar<span>Hub</span><span class="urdu">روزگار ہب</span></div></div><nav><a href="#jobs">Find Jobs</a><a href="#employers">For Employers</a><a href="#about">About</a><button class="btn alt" onclick="openModal('login')">Log in</button><button class="btn" onclick="openModal('post')">Post a Job</button></nav></div></header>
+<section class="hero"><div class="hero-inner"><div><h1>Your next opportunity<br>starts here.</h1><p>Pakistan se duniya tak — discover jobs, connect with employers, and take the next step in your career.</p>
+<div class="search"><input id="q" placeholder="Job title, skill or company" oninput="renderJobs()"><select id="region" onchange="renderJobs()"><option value="all">All locations</option><option>Pakistan</option><option>International</option></select><button class="btn" onclick="document.getElementById('jobs').scrollIntoView({behavior:'smooth'})">Search jobs</button></div></div>
+<div class="hero-card"><strong>Career opportunities, in one place</strong><div class="stats"><div class="stat"><b>Pakistan</b><small>Local opportunities</small></div><div class="stat"><b>Worldwide</b><small>Global roles</small></div><div class="stat"><b>Free</b><small>Job searching</small></div><div class="stat"><b>Simple</b><small>Easy discovery</small></div></div></div></div></section>
+<main id="jobs"><div class="section-head"><div><h2>Explore latest jobs</h2><p>Find a role that matches your skills and ambitions.</p></div><span class="tag">DEMO LISTINGS</span></div>
+<div class="filters"><button class="filter active" onclick="setType('all',this)">All jobs</button><button class="filter" onclick="setType('Full-time',this)">Full-time</button><button class="filter" onclick="setType('Remote',this)">Remote</button><button class="filter" onclick="setType('Internship',this)">Internship</button></div>
+<div class="jobs" id="jobList"></div><div class="empty" id="empty">No matching demo jobs. Try another search.</div>
+<section class="cta" id="employers"><div><h2>Looking for great talent?</h2><p>Reach candidates in Pakistan and around the world.</p></div><button class="btn" onclick="openModal('post')">Post a job</button></section>
+<section id="about"><h2>About RozgarHub</h2><p style="color:#627487;line-height:1.7">RozgarHub is a job discovery concept designed to bring local and international opportunities together. This first version is a front-end demo; employer accounts, applications, moderation and payments need to be connected before launch.</p></section>
+</main>
+<footer><div class="foot"><div><strong>RozgarHub — روزگار ہب</strong><br><small>Opportunities without borders.</small></div><small>© 2026 RozgarHub. Demo website.</small></div></footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><button class="close" onclick="closeModal()">×</button><h3 id="modalTitle">Welcome</h3><p id="modalText" style="color:#627487">This demo form is not connected to a server yet.</p><label id="nameLabel">Your name</label><input id="name" placeholder="Enter your name"><label>Email</label><input type="email" placeholder="you@example.com"><label id="extraLabel">Message</label><textarea id="extra" rows="3" placeholder="Tell us more"></textarea><button class="btn" style="width:100%" onclick="alert('Thanks! This is a demo. Form submission will work after backend setup.');closeModal()">Continue</button></div></div>
+<script>
+const jobs=[
+{company:"Northstar Technologies",title:"Frontend Developer",place:"Karachi, Pakistan",region:"Pakistan",type:"Full-time",salary:"PKR 120k–180k / month",tag:"Technology"},
+{company:"Crescent Digital",title:"Digital Marketing Executive",place:"Lahore, Pakistan",region:"Pakistan",type:"Full-time",salary:"PKR 80k–130k / month",tag:"Marketing"},
+{company:"Orbit Cloud",title:"Customer Support Associate",place:"Remote · Worldwide",region:"International",type:"Remote",salary:"USD 900–1,300 / month",tag:"Customer Support"},
+{company:"BrightPath Labs",title:"Junior Data Analyst",place:"Remote · Worldwide",region:"International",type:"Internship",salary:"Paid internship",tag:"Data"},
+{company:"Sapphire Systems",title:"UI/UX Designer",place:"Islamabad, Pakistan",region:"Pakistan",type:"Full-time",salary:"PKR 100k–160k / month",tag:"Design"},
+{company:"Global Learning Co.",title:"Content Writer",place:"Remote · International",region:"International",type:"Remote",salary:"USD 700–1,000 / month",tag:"Content"}
+];let active='all';
+function renderJobs(){let q=document.getElementById('q').value.toLowerCase(),r=document.getElementById('region').value;let list=jobs.filter(j=>(active==='all'||j.type===active)&&(r==='all'||j.region===r)&&(j.title+' '+j.company+' '+j.tag+' '+j.place).toLowerCase().includes(q));document.getElementById('jobList').innerHTML=list.map(j=>`<article class="job"><div class="jobtop"><div><div class="company">${j.company}</div><h3>${j.title}</h3></div><span class="tag">${j.tag}</span></div><div class="meta"><span>⌖ ${j.place}</span><span>◷ ${j.type}</span></div><div class="salary">${j.salary}</div><div class="jobfoot"><small>Demo listing · Review details independently</small><button class="btn alt" onclick="openModal('apply')">View / Apply</button></div></article>`).join('');document.getElementById('empty').style.display=list.length?'none':'block'}
+function setType(t,b){active=t;document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderJobs()}
+function openModal(type){let post=type==='post',apply=type==='apply';document.getElementById('modalTitle').textContent=post?'Post a job':apply?'Apply for a job':'Log in to RozgarHub';document.getElementById('modalText').textContent='This is a visual prototype. Accounts and submissions will be enabled after backend setup.';document.getElementById('nameLabel').textContent=post?'Company / contact name':'Your name';document.getElementById('extraLabel').textContent=post?'Job details':apply?'Short introduction':'Optional message';document.getElementById('modal').style.display='flex'}
+function closeModal(){document.getElementById('modal').style.display='none'}renderJobs();
+</script>
+</body></html>
